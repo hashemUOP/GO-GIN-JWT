@@ -22,10 +22,26 @@ class _JwtState extends State<Jwt> {
 
   // ping server
   Future<void> ping() async {
-    final response = await http.get(Uri.parse("$baseUrl/ping"));
-    setState(() {
-      result = response.body;
-    });
+    try {
+      final response = await http.get(Uri.parse("$baseUrl/ping"));
+
+      if (response.statusCode == 200) {
+        setState(() {
+          result = response.body;
+        });
+      } else {
+        setState(() {
+          result = "Error: ${response.statusCode}";
+        });
+      }
+    } catch (e) {
+      setState(() {
+        result = "Request failed: $e";
+      });
+    }
+    if (kDebugMode) {
+      print("result: $result");
+    }
   }
 
 
@@ -84,6 +100,9 @@ class _JwtState extends State<Jwt> {
     setState(() {
       result = response.body;
     });
+    if (kDebugMode) {
+      print("token: $token");
+    }
   }
 
   // 🚪 LOGOUT
@@ -132,6 +151,8 @@ class _JwtState extends State<Jwt> {
                 border: OutlineInputBorder(),
               ),
             ),
+            const SizedBox(height: 20),
+            Text("correct credits: username: admin password: 1234"),
 
             const SizedBox(height: 20),
 
@@ -142,7 +163,7 @@ class _JwtState extends State<Jwt> {
                   print("Email: ${emailController.text}");
                   print("Password: ${passwordController.text}");
                 }
-                ping();
+                login();
               },
               child: const Text("Login"),
             ),

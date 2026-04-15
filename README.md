@@ -1,4 +1,4 @@
-correct credits: username: admin password: 1234
+correct credentials: username: admin password: 1234
 
 1. POST /login — Validates user credentials and returns a JWT token in the response body upon successful authentication (e.g., for admin users if credentials are valid).
 

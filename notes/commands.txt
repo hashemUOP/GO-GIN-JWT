@@ -1,0 +1,18 @@
+to up all migrations files ( changes that uploads to db)
+migrate -path migrations -database "postgres://postgres:postgres@localhost:5433/appdb?sslmode=disable" up
+=================================================================================================================================
+to access the db docker container from terminal
+docker exec -it postgres-db psql -U postgres -d appdb
+=================================================================================================================================
+to down all migrations files ( changes that removes from db)
+migrate -path migrations -database "postgres://postgres:postgres@localhost:5433/appdb?sslmode=disable" down
+=================================================================================================================================
+to create migrations files inside folder migrations
+migrate create -ext sql -dir migrations -seq name_of_your_migration
+=================================================================================================================================
+to up last migration file
+migrate -path migrations -database "postgres://postgres:postgres@localhost:5433/appdb?sslmode=disable" up 1
+=================================================================================================================================
+to down last migration file
+migrate -path migrations -database "postgres://postgres:postgres@localhost:5433/appdb?sslmode=disable" down 1
+=================================================================================================================================

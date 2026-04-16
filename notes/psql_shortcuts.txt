@@ -1,0 +1,35 @@
+Here are the most essential psql shortcuts (often called "meta-commands"). Since you are working in the terminal, these will save you from having to type out long SQL queries to inspect your database.
+
+Navigation & Connections
+\l : List all databases on this Postgres server.
+
+\c [database_name] : Connect to a different database (e.g., \c postgres).
+
+\q : Quit the psql interface and return to your regular PowerShell prompt.
+
+Inspecting Tables & Data
+\dt : List all tables in the current database.
+
+\d [table_name] : Show a table's structure (columns, data types, constraints).
+
+\d+ [table_name] : Show a table's structure with extra details (comments, storage info).
+
+\di : List all indexes.
+
+\dv : List all views.
+
+\dn : List all schemas.
+
+Users & Permissions
+\du : List all database users (roles) and their assigned permissions.
+
+\dp : List table access privileges.
+
+Formatting & Utilities
+\x : Toggles "expanded display" mode. (Highly recommended if you run a SELECT * on a table with a lot of columns—it prints the data vertically instead of wrapping text awkwardly across your screen).
+
+\e : Opens your last executed query in a text editor so you can easily modify it.
+
+\? : Shows the full, massive list of every psql shortcut available.
+
+\h [command] : Shows syntax help for standard SQL commands (e.g., \h CREATE TABLE).

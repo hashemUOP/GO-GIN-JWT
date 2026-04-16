@@ -1,41 +1,56 @@
 package main
 
 import (
+	"log"
+
+	"gin-jwt-project/database"
+	"gin-jwt-project/handler"
 	"gin-jwt-project/middleware"
 	"gin-jwt-project/routes"
+
+	"github.com/joho/godotenv"
 
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 )
 
 func main() {
+
+	// Load environment variables first
+	err := godotenv.Load()
+	if err != nil {
+		log.Println("No .env file found")
+	}
+
+	// Initialize the database connection
+	db := database.ConnectDB()
+	defer db.Close()
+
+	// Initialize the Gin router
 	r := gin.Default()
 
-	// allows CORS for specified origins, methods, headers, and credentials
+	// CORS config
 	corsConfig := cors.Config{
-		AllowOrigins:     []string{"http://localhost:8081", "http://localhost:8080"},
+		AllowAllOrigins:  true,
 		AllowMethods:     []string{"GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"},
 		AllowHeaders:     []string{"Origin", "Content-Type", "Authorization", "X-Locale"},
 		AllowCredentials: true,
 	}
+
 	r.Use(cors.New(corsConfig))
 
-	///////////////////////// Routes /////////////////////////
-
 	//////////////////////// public routes /////////////////////////
-	// Simple ping route to test server
+
 	r.GET("/ping", func(c *gin.Context) {
 		c.JSON(200, gin.H{
 			"message": "pong",
 		})
 	})
 
-	// Login route using JWT body has username and password and generates a jwt tokeen in responce if the credentials are correct
 	r.POST("/login", routes.Login)
-	/////////////////////////////////////////////////////////
 
 	//////////////////////// protected routes /////////////////////////
-	// Protected routes using JWT middleware, header has to have valid jwt token in the format
+
 	protected := r.Group("/api")
 	protected.Use(middleware.AuthMiddleware())
 	{
@@ -43,11 +58,14 @@ func main() {
 			username, _ := c.Get("username")
 			c.JSON(200, gin.H{"user": username})
 		})
+
+		//products crud
+		protected.POST("/products", handler.CreateItem)
+		protected.GET("/products/:id", handler.GetItem)
+		protected.PUT("/products/:id", handler.UpdateItem)
+		protected.DELETE("/products/:id", handler.DeleteItem)
+
 	}
 
-	//////////////////////////////////////////////////////////////////
-
-	/////////////////////////////////////////////////////////
-
-	r.Run()
+	r.Run(":8080")
 }

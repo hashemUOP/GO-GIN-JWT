@@ -3,6 +3,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:untitled/base_url.dart';
+
+import 'crud.dart';
 
 class Jwt extends StatefulWidget {
   const Jwt({super.key});
@@ -16,9 +19,6 @@ class _JwtState extends State<Jwt> {
   final TextEditingController passwordController = TextEditingController();
 
   String result = "";
-
-  // ⚠️ change if using real device
-  final String baseUrl = "http://192.168.100.28:8080";
 
   // ping server
   Future<void> ping() async {
@@ -76,6 +76,10 @@ class _JwtState extends State<Jwt> {
         result = "⚠️ Error: $e";
       });
     }
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const Crud()),
+    );
   }
 
   // 🔐 PROTECTED REQUEST
